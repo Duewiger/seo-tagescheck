@@ -1,5 +1,7 @@
 # SEO-Tagescheck für KMU
 
+**[Tagescheck im Browser öffnen](https://duewiger.github.io/seo-tagescheck/)** · [Fiktive Beispieldaten](beispiel.csv)
+
 Welche Seite braucht zuerst Arbeit? Der Tagescheck sortiert Ihre Seiten nach dem nächsten sinnvollen Prüfschritt. Er läuft ohne Konto und Internetverbindung.
 
 ## In drei Schritten
@@ -37,6 +39,8 @@ Der Status stammt aus Ihrer Eingabe. Das Werkzeug ruft keine Seite ab und prüft
 Alle Berechnungen laufen lokal. Einträge bleiben im Arbeitsspeicher der Seite. Das Werkzeug nutzt keine Cookies, keine Analyse und keinen Upload. Die beiden optionalen Produktlinks enthalten eine feste Kampagnenkennung. Ihre Eingaben werden nicht übertragen. Beim Abruf der Online-Version protokolliert [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection) die IP-Adresse für Sicherheitszwecke.
 
 Die einzelne HTML-Datei enthält Darstellung, Logik, das Duewiger-Signet und die Schrift Geist. Der bestehende Lizenzhinweis der Schrift steht vollständig am Ende der Datei. Für die Nutzung im Browser brauchen Sie keine Zusatzsoftware.
+
+Öffnen Sie den Check über den Beitrag auf LinkedIn oder das Profil auf Agenturen.app, verweisen die zwei Produktlinks auf die jeweilige Kampagne. Die Seite erkennt nur die festen Zusätze `?quelle=linkedin` und `?quelle=agenturen`. Alle anderen Werte bleiben unberücksichtigt.
 
 Die lokalen Tests verwenden fiktive Eingaben und die Standardbibliothek von Node.js. Führen Sie im Ordner der HTML-Datei `node --test tests/tagescheck.test.cjs` aus.
 

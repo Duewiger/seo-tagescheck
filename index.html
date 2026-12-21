@@ -375,6 +375,21 @@ const Tagescheck = (() => {
   return { maxBytes, maxRows, demo, fields, prioritize, parseCSV };
 })();
 </script>
+<script id="channel">
+"use strict";
+// Only known publication channels can select a predefined pair of campaign tags.
+// No free-form parameter or form input leaves this page.
+if (location.search === "?quelle=agenturen" || location.search === "?quelle=linkedin") {
+  const [source, medium] = location.search === "?quelle=agenturen"
+    ? ["agenturen", "directory"] : ["linkedin", "organic_social"];
+  for (const link of document.querySelectorAll('#angebote a[href^="https://duewiger.com/produkte/"]')) {
+    const target = new URL(link.href);
+    target.searchParams.set("utm_source", source);
+    target.searchParams.set("utm_medium", medium);
+    link.href = target.href;
+  }
+}
+</script>
 <script id="ui">
 "use strict";
 (() => {

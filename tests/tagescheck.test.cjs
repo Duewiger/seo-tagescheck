@@ -14,6 +14,23 @@ const plain = data => JSON.parse(JSON.stringify(data));
 const page = (...values) => api.prioritize([["Muster", ...values]])[0];
 const csv = read("beispiel.csv");
 
+test("Nur zwei bekannte Quellen ändern die festen Kampagnen, keine Werte werden durchgereicht", () => {
+  for (const [search, source, medium] of [
+    ["?quelle=agenturen", "agenturen", "directory"],
+    ["?quelle=linkedin", "linkedin", "organic_social"],
+    ["?quelle=linkedin&name=beispiel", "github", "technical_resource"],
+    ["?quelle=unbekannt", "github", "technical_resource"],
+    ["", "github", "technical_resource"]
+  ]) {
+    const links = Array.from(html.matchAll(/<a href="(https:\/\/duewiger\.com\/produkte\/[^"]+)"/g), match => ({href:match[1].replaceAll("&amp;","&")}));
+    assert.equal(links.length,2);
+    vm.runInNewContext(section("channel"), {URL,location:{search},document:{querySelectorAll:() => links}});
+    for (const [i,slug] of ["seo-agent","seo-premium"].entries()) {
+      assert.equal(links[i].href, "https://duewiger.com/produkte/"+slug+"/?utm_source="+source+"&utm_medium="+medium+"&utm_campaign="+slug.replace("-","_")+"&utm_content=tagescheck");
+    }
+  }
+});
+
 test("Die CSV entspricht genau der gekennzeichneten Demo", () => {
   const rows = api.parseCSV(csv);
   assert.deepEqual(plain(rows), plain(api.demo));
